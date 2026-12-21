@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Koperasi Produsen Bertuah Tani Merdeka Riau</title>
+  <meta name="description" content="Profil resmi Koperasi Produsen Bertuah Tani Merdeka Riau — Mandiri, Amanah, Tangguh, dan Profesional di Pekanbaru, Riau." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Konfigurasi Warna Pertanian Modern (Emerald & Amber Emas) -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            emerald: {
+              950: '#022c22',
+              900: '#064e3b',
+              800: '#065f46',
+              700: '#047857',
+              600: '#059669',
+              50: '#ecfdf5',
+            },
+            amber: {
+              500: '#f59e0b',
+              400: '#fbbf24',
+              300: '#fcd34d',
+              100: '#fef3c7',
+              50: '#fffbeb',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Pola dekoratif halus bernuansa pertanian modern */
+    .hero-pattern {
+      background-color: #064e3b;
+      background-image:
+        radial-gradient(at 15% 20%, rgba(16, 185, 129, 0.25) 0px, transparent 50%),
+        radial-gradient(at 85% 80%, rgba(245, 158, 11, 0.18) 0px, transparent 45%),
+        radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px;
+    }
+
+    /* Transisi lembut untuk tab konten */
+    .tab-panel {
+      animation: fadeIn 0.35s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-emerald-700 selection:text-white">
+
+  <!-- ==================== NAVBAR STICKY ==================== -->
+  <header class="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Logo & Nama Singkat -->
+        <a href="#beranda" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-emerald-900 flex items-center justify-center shadow-md group-hover:bg-emerald-800 transition-colors">
+            <!-- Ikon SVG Daun / Tani -->
+            <svg class="w-6 h-6 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <p class="font-display font-bold text-emerald-950 text-sm sm:text-base tracking-tight">Bertuah Tani Merdeka</p>
+            <p class="text-[11px] font-medium text-emerald-700 uppercase tracking-wider">Koperasi Produsen • Riau</p>
+          </div>
+        </a>
+
+        <!-- Menu Navigasi Desktop -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+          <a href="#tentang" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-emerald-800 rounded-lg hover:bg-emerald-50 transition-colors">Tentang</a>
+          <a href="#visi-misi" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-emerald-800 rounded-lg hover:bg-emerald-50 transition-colors">Visi &amp; Misi</a>
+          <a href="#struktur" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-emerald-800 rounded-lg hover:bg-emerald-50 transition-colors">Struktur</a>
+          <a href="#usaha" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-emerald-800 rounded-lg hover:bg-emerald-50 transition-colors">Kegiatan Usaha</a>
+          <a href="#keanggotaan" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-emerald-800 rounded-lg hover:bg-emerald-50 transition-colors">Keanggotaan</a>
+          <a href="#kontak" class="ml-2 px-4 py-2 text-sm font-semibold text-white bg-emerald-900 hover:bg-emerald-800 rounded-xl shadow-sm transition-colors">Sekretariat</a>
+        </nav>
+
+        <!-- Tombol Menu Mobile -->
+        <button id="mobile-menu-btn" type="button" aria-label="Buka menu navigasi" class="md:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Dropdown Menu Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 pt-2 pb-4 space-y-1 shadow-lg">
+      <a href="#tentang" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-900">Tentang &amp; Legalitas</a>
+      <a href="#visi-misi" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-900">Visi, Misi &amp; Tujuan</a>
+      <a href="#struktur" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-900">Struktur Pengurus &amp; Pengawas</a>
+      <a href="#usaha" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-900">Kegiatan Usaha (KBLI)</a>
+      <a href="#keanggotaan" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-900">Prinsip &amp; Keanggotaan</a>
+      <a href="#kontak" class="mobile-link block px-4 py-3 rounded-xl text-sm font-semibold text-white bg-emerald-900 text-center mt-2">Alamat Sekretariat</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 1. HERO SECTION ==================== -->
+    <section id="beranda" class="hero-pattern relative overflow-hidden text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 lg:py-32 relative z-10">
+        <div class="max-w-3xl">
+          <!-- Badge -->
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm text-amber-300 text-xs sm:text-sm font-semibold tracking-wide mb-6">
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            Koperasi Produsen &bull; Pekanbaru, Riau
+          </div>
+
+          <!-- Judul Utama -->
+          <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12] mb-6">
+            Koperasi Produsen <span class="text-amber-300">Bertuah Tani Merdeka Riau</span>
+          </h1>
+
+          <!-- Subjudul -->
+          <p class="text-base sm:text-lg lg:text-xl text-emerald-100/90 leading-relaxed mb-10 max-w-2xl">
+            Mewujudkan kemandirian, amanah, dan kesejahteraan anggota melalui pengelolaan usaha berbasis pertanian, peternakan, perikanan, dan pangan yang profesional serta menjunjung tinggi Budaya Melayu.
+          </p>
+
+          <!-- Tombol CTA -->
+          <div class="flex flex-col sm:flex-row gap-3 sm:gap-4">
+            <a href="#tentang" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-sm sm:text-base shadow-lg shadow-emerald-950/30 transition-all">
+              Jelajahi Profil
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"></path>
+              </svg>
+            </a>
+            <a href="#struktur" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm sm:text-base backdrop-blur-sm transition-all">
+              Struktur Organisasi
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dekorasi Garis Lengkung Bawah -->
+      <div class="absolute bottom-0 left-0 right-0 leading-none">
+        <svg viewBox="0 0 1440 56" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-8 sm:h-12 md:h-14" preserveAspectRatio="none">
+          <path d="M0 56H1440V14C1200 50 960 58 720 42C480 26 240 0 0 24V56Z" fill="#f8fafc"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ==================== 2. TENTANG KAMI (PROFIL & LEGALITAS) ==================== -->
+    <section id="tentang" class="py-16 md:py-24 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <!-- Narasi Profil -->
+          <div class="lg:col-span-6">
+            <span class="text-emerald-700 font-bold text-xs uppercase tracking-widest">Tentang Kami</span>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-emerald-950 mt-2 mb-5">
+              Profil &amp; Legalitas Pendirian
+            </h2>
+            <p class="text-slate-600 leading-relaxed mb-4">
+              <strong>Koperasi Produsen Bertuah Tani Merdeka Riau</strong> merupakan badan usaha koperasi yang didirikan berdasarkan <strong>asas kekeluargaan</strong> serta berlandaskan <strong>Pancasila dan Undang-Undang Dasar 1945</strong>.
+            </p>
+            <p class="text-slate-600 leading-relaxed mb-6">
+              Berdasarkan Berita Acara Rapat Pendirian pada hari <strong>Senin, 30 November 2026</strong> yang dihadiri oleh <strong>20 orang anggota</strong>, koperasi ini didirikan untuk jangka waktu tidak terbatas dengan akta yang disusun oleh Notaris <strong>CITRA DINA, S.H., M.Kn.</strong> di Kota Pekanbaru, Provinsi Riau.
+            </p>
+
+            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200/80 flex items-start gap-3.5">
+              <div class="w-9 h-9 rounded-xl bg-emerald-800 text-amber-300 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"></path>
+                </svg>
+              </div>
+              <div class="text-sm text-emerald-950">
+                <p class="font-semibold">Tahun Buku &amp; Akuntabilitas</p>
+                <p class="text-emerald-800/90 mt-0.5">Tahun buku berjalan mulai <strong>1 Januari hingga 31 Desember</strong> setiap tahunnya, dengan pencatatan dan laporan keuangan sesuai standar akuntansi yang berlaku.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kartu Fakta Cepat -->
+          <div class="lg:col-span-6 grid sm:grid-cols-2 gap-4">
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+              <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"></path>
+                </svg>
+              </div>
+              <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Rapat Pendirian</p>
+              <p class="font-display font-bold text-emerald-950 text-lg mt-1">30 November 2026</p>
+              <p class="text-xs text-slate-500 mt-1">Senin &bull; Dihadiri 20 anggota</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+              <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"></path>
+                </svg>
+              </div>
+              <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Jenis Koperasi</p>
+              <p class="font-display font-bold text-emerald-950 text-lg mt-1">Koperasi Produsen</p>
+              <p class="text-xs text-slate-500 mt-1">Jangka waktu tidak terbatas</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+              <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.008v.008H18V10.5Zm-12 0h.008v.008H6V10.5Z"></path>
+                </svg>
+              </div>
+              <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Modal Awal Disetor</p>
+              <p class="font-display font-bold text-emerald-950 text-lg mt-1">Rp5.000.000,-</p>
+              <p class="text-xs text-slate-500 mt-1">Pokok Rp100rb &bull; Wajib Rp50rb</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+              <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-1.605.42-3.113 1.157-4.418"></path>
+                </svg>
+              </div>
+              <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Wilayah Kerja</p>
+              <p class="font-display font-bold text-emerald-950 text-lg mt-1">Seluruh Indonesia</p>
+              <p class="text-xs text-slate-500 mt-1">Negara Republik Indonesia</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. VISI, MISI & TUJUAN ==================== -->
+    <section id="visi-misi" class="py-16 md:py-24 bg-white border-y border-slate-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 md:mb-16">
+          <span class="text-emerald-700 font-bold text-xs uppercase tracking-widest">Arah &amp; Komitmen</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-emerald-950 mt-2">
+            Visi, Misi &amp; Tujuan
+          </h2>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8">
+          <!-- Visi & Tujuan -->
+          <div class="lg:col-span-5 flex flex-col gap-6">
+            <div class="bg-emerald-900 text-white rounded-3xl p-8 shadow-lg relative overflow-hidden">
+              <div class="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-amber-400/15 blur-xl"></div>
+              <span class="inline-block px-3 py-1 rounded-full bg-amber-400 text-emerald-950 text-xs font-bold uppercase tracking-wider mb-4">Visi</span>
+              <p class="font-display text-xl sm:text-2xl font-semibold leading-snug text-white">
+                &ldquo;Terwujudnya Koperasi Bertuah Tani Merdeka Riau yang mandiri, amanah dan tangguh serta profesional dalam bidang perkoperasian sehingga dapat meningkatkan pelayanan kepada anggota.&rdquo;
+              </p>
+            </div>
+
+            <div class="bg-amber-50 border border-amber-200/80 rounded-3xl p-8 flex-1">
+              <span class="inline-block px-3 py-1 rounded-full bg-amber-400/30 text-emerald-950 text-xs font-bold uppercase tracking-wider mb-4">Tujuan</span>
+              <p class="text-slate-700 leading-relaxed text-base">
+                Meningkatkan kesejahteraan dan taraf hidup anggota pada khususnya dan masyarakat pada umumnya, serta menjadi gerakan ekonomi rakyat dan ikut membangun tatanan perekonomian nasional.
+              </p>
+            </div>
+          </div>
+
+          <!-- 7 Poin Misi -->
+          <div class="lg:col-span-7 bg-slate-50 border border-slate-200/80 rounded-3xl p-6 sm:p-8">
+            <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold uppercase tracking-wider mb-6">Misi (7 Poin Strategis)</span>
+            <ol class="grid sm:grid-cols-2 gap-4">
+              <li class="flex items-start gap-3.5 bg-white p-4 rounded-2xl border border-slate-200/70">
+                <span class="w-8 h-8 rounded-lg bg-emerald-900 text-amber-300 font-bold text-sm flex items-center justify-center shrink-0">1</span>
+                <span class="text-sm sm:text-base font-medium text-slate-800 pt-1">Mengembangkan kapasitas anggota</span>
+              </li>
+              <li class="flex items-start gap-3.5 bg-white p-4 rounded-2xl border border-slate-200/70">
+                <span class="w-8 h-8 rounded-lg bg-emerald-900 text-amber-300 font-bold text-sm flex items-center justify-center shrink-0">2</span>
+                <span class="text-sm sm:text-base font-medium text-slate-800 pt-1">Meningkatkan kualitas produk</span>
+              </li>
+              <li class="flex items-start gap-3.5 bg-white p-4 rounded-2xl border border-slate-200/70">
+                <span class="w-8 h-8 rounded-lg bg-emerald-900 text-amber-300 font-bold text-sm flex items-center justify-center shrink-0">3</span>
+                <span class="text-sm sm:text-base font-medium text-slate-800 pt-1">Memperluas akses pasar dan jaringan pemasaran</span>
+              </li>
+              <li class="flex items-start gap-3.5 bg-white p-4 rounded-2xl border border-slate-200/70">
+                <span class="w-8 h-8 rounded-lg bg-emerald-900 text-amber-300 font-bold text-sm flex items-center justify-center shrink-0">4</span>
+                <span class="text-sm sm:text-base font-medium text-slate-800 pt-1">Menyediakan akses permodalan dan dukungan usaha</span>
+              </li>
+              <li class="flex items-start gap-3.5 bg-white p-4 rounded-2xl border border-slate-200/70">
+                <span class="w-8 h-8 rounded-lg bg-emerald-900 text-amber-300 font-bold text-sm flex items-center justify-center shrink-0">5</span>
+                <span class="text-sm sm:text-base font-medium text-slate-800 pt-1">Membangun sistem manajemen yang transparan dan akuntabel</span>
+              </li>
+              <li class="flex items-start gap-3.5 bg-white p-4 rounded-2xl border border-slate-200/70">
+                <span class="w-8 h-8 rounded-lg bg-emerald-900 text-amber-300 font-bold text-sm flex items-center justify-center shrink-0">6</span>
+                <span class="text-sm sm:text-base font-medium text-slate-800 pt-1">Membangun kemitraan yang strategis</span>
+              </li>
+              <li class="flex items-start gap-3.5 bg-white p-4 rounded-2xl border border-slate-200/70 sm:col-span-2">
+                <span class="w-8 h-8 rounded-lg bg-amber-400 text-emerald-950 font-bold text-sm flex items-center justify-center shrink-0">7</span>
+                <span class="text-sm sm:text-base font-semibold text-emerald-950 pt-1">Melestarikan Budaya Melayu</span>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. STRUKTUR PENGURUS & PENGAWAS ==================== -->
+    <section id="struktur" class="py-16 md:py-24 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 md:mb-16">
+          <span class="text-emerald-700 font-bold text-xs uppercase tracking-widest">Organisasi</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-emerald-950 mt-2">
+            Struktur Pengurus &amp; Pengawas
+          </h2>
+          <p class="text-slate-600 mt-3 text-sm sm:text-base">
+            Susunan pengurus inti dan dewan pengawas berdasarkan Draft Akta Pendirian Koperasi Produsen Bertuah Tani Merdeka Riau.
+          </p>
+        </div>
+
+        <!-- Pengurus Inti -->
+        <div class="mb-14">
+          <div class="flex items-center gap-3 mb-6">
+            <span class="w-3 h-3 rounded-full bg-emerald-700"></span>
+            <h3 class="font-display text-xl font-bold text-emerald-950">Pengurus Inti</h3>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Ketua Pengurus: AFRIADI -->
+            <div class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-lg transition-all group">
+              <div class="aspect-[4/4.2] bg-slate-200 overflow-hidden relative">
+                <img
+                  src="afriadi.jpeg"
+                  alt="Afriadi - Ketua Pengurus"
+                  class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                  onerror="this.onerror=null;this.src='https://placehold.co/480x500/064e3b/fcd34d?text=AF';"
+                />
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-amber-400 text-emerald-950 text-xs font-bold shadow">Ketua Pengurus</span>
+              </div>
+              <div class="p-5 text-center">
+                <h4 class="font-display font-bold text-lg text-emerald-950 tracking-tight">AFRIADI</h4>
+                <p class="text-sm font-medium text-emerald-700 mt-0.5">Ketua Pengurus</p>
+              </div>
+            </div>
+
+            <!-- Bendahara: M. RAMADHAN NUARI SAPUTRA -->
+            <div class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-lg transition-all group">
+              <div class="aspect-[4/4.2] bg-slate-200 overflow-hidden relative">
+                <img
+                  src="M.Rhamadan.jpeg"
+                  alt="M. Ramadhan Nuari Saputra - Bendahara"
+                  class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                  onerror="this.onerror=null;this.src='https://placehold.co/480x500/064e3b/fcd34d?text=MR';"
+                />
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-emerald-900 text-white text-xs font-bold shadow">Bendahara</span>
+              </div>
+              <div class="p-5 text-center">
+                <h4 class="font-display font-bold text-lg text-emerald-950 tracking-tight">M. RAMADHAN NUARI SAPUTRA</h4>
+                <p class="text-sm font-medium text-emerald-700 mt-0.5">Bendahara</p>
+              </div>
+            </div>
+
+            <!-- Sekretaris: RHAMA -->
+            <div class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-lg transition-all group sm:col-span-2 lg:col-span-1">
+              <div class="aspect-[4/4.2] bg-slate-200 overflow-hidden relative">
+                <img
+                  src="rama.jpeg"
+                  alt="Rhama - Sekretaris"
+                  class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                  onerror="this.onerror=null;this.src='https://placehold.co/480x500/064e3b/fcd34d?text=RH';"
+                />
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-emerald-900 text-white text-xs font-bold shadow">Sekretaris</span>
+              </div>
+              <div class="p-5 text-center">
+                <h4 class="font-display font-bold text-lg text-emerald-950 tracking-tight">RHAMA</h4>
+                <p class="text-sm font-medium text-emerald-700 mt-0.5">Sekretaris</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dewan Pengawas -->
+        <div>
+          <div class="flex items-center gap-3 mb-6">
+            <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+            <h3 class="font-display text-xl font-bold text-emerald-950">Dewan Pengawas</h3>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
+            <!-- Ketua Pengawas: SUYATMO (dengan foto) -->
+            <div class="sm:col-span-2 lg:col-span-1 bg-white rounded-2xl overflow-hidden border border-amber-200 shadow-sm flex flex-col">
+              <div class="aspect-square bg-slate-200 overflow-hidden relative">
+                <img
+                  src="SUYATMO.jpeg"
+                  alt="Suyatmo - Ketua Pengawas"
+                  class="w-full h-full object-cover object-top"
+                  onerror="this.onerror=null;this.src='https://placehold.co/400x400/064e3b/fcd34d?text=SY';"
+                />
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-amber-400 text-emerald-950 text-[11px] font-bold">Ketua</span>
+              </div>
+              <div class="p-4 text-center flex-1 flex flex-col justify-center">
+                <h4 class="font-display font-bold text-emerald-950 text-base">SUYATMO</h4>
+                <p class="text-xs font-medium text-slate-600 mt-0.5">Ketua Pengawas</p>
+              </div>
+            </div>
+
+            <!-- Anggota Pengawas I: Indra Utama -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col items-center justify-center text-center">
+              <div class="w-20 h-20 rounded-full bg-emerald-900 text-amber-300 font-display font-bold text-2xl flex items-center justify-center shadow-inner mb-4">
+                IU
+              </div>
+              <h4 class="font-display font-bold text-emerald-950 text-base">Indra Utama</h4>
+              <p class="text-xs font-medium text-emerald-700 mt-1">Anggota Pengawas I</p>
+            </div>
+
+            <!-- Anggota Pengawas II: Oksi Saputra Malay -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col items-center justify-center text-center">
+              <div class="w-20 h-20 rounded-full bg-emerald-800 text-amber-300 font-display font-bold text-2xl flex items-center justify-center shadow-inner mb-4">
+                OS
+              </div>
+              <h4 class="font-display font-bold text-emerald-950 text-base">Oksi Saputra Malay</h4>
+              <p class="text-xs font-medium text-emerald-700 mt-1">Anggota Pengawas II</p>
+            </div>
+
+            <!-- Anggota Pengawas III: H. Zamroni -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col items-center justify-center text-center">
+              <div class="w-20 h-20 rounded-full bg-emerald-900 text-amber-300 font-display font-bold text-2xl flex items-center justify-center shadow-inner mb-4">
+                Z
+              </div>
+              <h4 class="font-display font-bold text-emerald-950 text-base">H. Zamroni</h4>
+              <p class="text-xs font-medium text-emerald-700 mt-1">Anggota Pengawas III</p>
+            </div>
+
+            <!-- Anggota Pengawas IV: Soesanto -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col items-center justify-center text-center">
+              <div class="w-20 h-20 rounded-full bg-emerald-800 text-amber-300 font-display font-bold text-2xl flex items-center justify-center shadow-inner mb-4">
+                S
+              </div>
+              <h4 class="font-display font-bold text-emerald-950 text-base">Soesanto</h4>
+              <p class="text-xs font-medium text-emerald-700 mt-1">Anggota Pengawas IV</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. KEGIATAN USAHA (TAB INTERAKTIF KBLI) ==================== -->
+    <section id="usaha" class="py-16 md:py-24 bg-white border-y border-slate-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-emerald-700 font-bold text-xs uppercase tracking-widest">Bidang Usaha (KBLI)</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-emerald-950 mt-2">
+            Kegiatan Usaha Koperasi
+          </h2>
+          <p class="text-slate-600 mt-3 text-sm sm:text-base">
+            Ragam unit usaha terintegrasi dari hulu hingga hilir guna mendukung produktivitas anggota dan ketahanan pangan.
+          </p>
+        </div>
+
+        <!-- Tombol Tab Interaktif -->
+        <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10" role="tablist" aria-label="Kategori Kegiatan Usaha">
+          <button type="button" role="tab" aria-selected="true" data-tab="utama" class="usaha-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-emerald-900 text-white shadow-sm">
+            Usaha Utama (11)
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="pendukung" class="usaha-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-900">
+            Usaha Pendukung (4)
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="tambahan" class="usaha-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-900">
+            Usaha Tambahan (2)
+          </button>
+        </div>
+
+        <!-- Panel Tab: Usaha Utama -->
+        <div id="tab-utama" class="tab-panel grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-emerald-300 transition-colors">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-900 text-xs font-bold mb-2">KBLI 47213</span>
+            <h4 class="font-semibold text-slate-900">Perdagangan Eceran Sayuran</h4>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-emerald-300 transition-colors">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-900 text-xs font-bold mb-2">KBLI 47214</span>
+            <h4 class="font-semibold text-slate-900">Perdagangan Eceran Hasil Peternakan</h4>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-emerald-300 transition-colors">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-900 text-xs font-bold mb-2">KBLI 47211</span>
+            <h4 class="font-semibold text-slate-900">Perdagangan Eceran Padi dan Palawija</h4>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-emerald-300 transition-colors">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-900 text-xs font-bold mb-2">KBLI 47212</span>
+            <h4 class="font-semibold text-slate-900">Perdagangan Eceran Buah-buahan</h4>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-emerald-300 transition-colors">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-900 text-xs font-bold mb-2">KBLI 47215</span>
+            <h4 class="font-semibold text-slate-900">Perdagangan Eceran Hasil Perikanan</h4>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-emerald-300 transition-colors">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-900 text-xs font-bold mb-2">KBLI 47219</span>
+            <h4 class="font-semibold text-slate-900">Perdagangan Eceran Hasil Pertanian Lainnya</h4>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-emerald-300 transition-colors">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-900 text-xs font-bold mb-2">KBLI 47241</span>
+            <h4 class="font-semibold text-slate-900">Perdagangan Eceran Beras</h4>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-emerald-300 transition-colors">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-900 text-xs font-bold mb-2">KBLI 47244</span>
+            <h4 class="font-semibold text-slate-900">Perdagangan Eceran Tahu, Tempe, Tauco, dan Oncom</h4>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-emerald-300 transition-colors">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-900 text-xs font-bold mb-2">KBLI 47245</span>
+            <h4 class="font-semibold text-slate-900">Perdagangan Eceran Daging Olahan</h4>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-emerald-300 transition-colors">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-900 text-xs font-bold mb-2">KBLI 47246</span>
+            <h4 class="font-semibold text-slate-900">Perdagangan Eceran Ikan Olahan</h4>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-emerald-300 transition-colors sm:col-span-2 lg:col-span-1">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-900 text-xs font-bold mb-2">KBLI 47763</span>
+            <h4 class="font-semibold text-slate-900">Perdagangan Eceran Pupuk dan Pemberantas Hama</h4>
+          </div>
+        </div>
+
+        <!-- Panel Tab: Usaha Pendukung -->
+        <div id="tab-pendukung" class="tab-panel hidden grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-6 rounded-2xl bg-amber-50/70 border border-amber-200/80">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-amber-200/70 text-emerald-950 text-xs font-bold mb-3">KBLI 01462</span>
+            <h4 class="font-semibold text-slate-900">Budi Daya Ayam Ras Petelur</h4>
+          </div>
+          <div class="p-6 rounded-2xl bg-amber-50/70 border border-amber-200/80">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-amber-200/70 text-emerald-950 text-xs font-bold mb-3">KBLI 01461</span>
+            <h4 class="font-semibold text-slate-900">Budi Daya Ayam Ras Pedaging</h4>
+          </div>
+          <div class="p-6 rounded-2xl bg-amber-50/70 border border-amber-200/80">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-amber-200/70 text-emerald-950 text-xs font-bold mb-3">KBLI 01612</span>
+            <h4 class="font-semibold text-slate-900">Jasa Pemupukan</h4>
+          </div>
+          <div class="p-6 rounded-2xl bg-amber-50/70 border border-amber-200/80">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-amber-200/70 text-emerald-950 text-xs font-bold mb-3">KBLI 10304</span>
+            <h4 class="font-semibold text-slate-900">Pembekuan Buah-buahan dan Sayuran</h4>
+          </div>
+        </div>
+
+        <!-- Panel Tab: Usaha Tambahan -->
+        <div id="tab-tambahan" class="tab-panel hidden grid sm:grid-cols-2 max-w-3xl mx-auto gap-4">
+          <div class="p-6 rounded-2xl bg-emerald-50/80 border border-emerald-200">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-900 text-amber-300 text-xs font-bold mb-3">KBLI 52101</span>
+            <h4 class="font-semibold text-emerald-950 text-lg">Pengelola Gudang Sistem Resi Gudang</h4>
+          </div>
+          <div class="p-6 rounded-2xl bg-emerald-50/80 border border-emerald-200">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-900 text-amber-300 text-xs font-bold mb-3">KBLI 49231</span>
+            <h4 class="font-semibold text-emerald-950 text-lg">Angkutan Bermotor untuk Barang Umum</h4>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. PRINSIP, KEANGGOTAAN & PERMODALAN ==================== -->
+    <section id="keanggotaan" class="py-16 md:py-24 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-emerald-700 font-bold text-xs uppercase tracking-widest">Keanggotaan &amp; Permodalan</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-emerald-950 mt-2">
+            Prinsip, Syarat &amp; Simpanan
+          </h2>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-6">
+          <!-- Syarat Keanggotaan -->
+          <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm">
+            <h3 class="font-display font-bold text-lg text-emerald-950 mb-4 flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center text-sm font-bold">01</span>
+              Syarat Menjadi Anggota
+            </h3>
+            <ul class="space-y-3 text-sm text-slate-600">
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-600 font-bold mt-0.5">&#10003;</span>
+                <span>Warga Negara Indonesia (WNI) dan cakap hukum.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-600 font-bold mt-0.5">&#10003;</span>
+                <span>Memiliki kebutuhan yang dapat dilayani oleh koperasi.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-600 font-bold mt-0.5">&#10003;</span>
+                <span>Bertempat tinggal di wilayah Kota Pekanbaru, Provinsi Riau.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-600 font-bold mt-0.5">&#10003;</span>
+                <span>Sanggup melunasi simpanan pokok &amp; simpanan wajib serta menyetujui Anggaran Dasar.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Permodalan & Simpanan -->
+          <div class="bg-emerald-900 text-white rounded-3xl p-7 shadow-lg flex flex-col justify-between">
+            <div>
+              <h3 class="font-display font-bold text-lg mb-4 flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg bg-amber-400 text-emerald-950 flex items-center justify-center text-sm font-bold">02</span>
+                Simpanan &amp; Modal
+              </h3>
+              <div class="space-y-4">
+                <div class="p-4 rounded-2xl bg-white/10 border border-white/15">
+                  <p class="text-xs text-emerald-200 uppercase tracking-wider">Simpanan Pokok</p>
+                  <p class="font-display font-bold text-2xl text-amber-300 mt-0.5">Rp100.000<span class="text-sm font-normal text-white/80"> / anggota</span></p>
+                  <p class="text-xs text-emerald-100/80 mt-1">Dibayar sekali saat mendaftar menjadi anggota.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-white/10 border border-white/15">
+                  <p class="text-xs text-emerald-200 uppercase tracking-wider">Simpanan Wajib</p>
+                  <p class="font-display font-bold text-2xl text-amber-300 mt-0.5">Rp50.000<span class="text-sm font-normal text-white/80"> / anggota</span></p>
+                  <p class="text-xs text-emerald-100/80 mt-1">Disetor secara berkala untuk memperkuat modal sendiri.</p>
+                </div>
+              </div>
+            </div>
+            <p class="text-xs text-emerald-200/90 mt-5">
+              Modal awal yang disetor pada saat pendirian sebesar <strong>Rp5.000.000,-</strong>.
+            </p>
+          </div>
+
+          <!-- Pembagian SHU & Prinsip -->
+          <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm">
+            <h3 class="font-display font-bold text-lg text-emerald-950 mb-4 flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-sm font-bold">03</span>
+              Pembagian SHU
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Sesuai Anggaran Dasar, Sisa Hasil Usaha (SHU) yang diperoleh dari usaha untuk anggota ditetapkan oleh Rapat Anggota dan dialokasikan untuk:
+            </p>
+            <div class="grid grid-cols-2 gap-2.5 text-xs font-semibold text-emerald-950">
+              <div class="px-3 py-2.5 rounded-xl bg-emerald-50 border border-emerald-100">Dana Cadangan</div>
+              <div class="px-3 py-2.5 rounded-xl bg-emerald-50 border border-emerald-100">Dana Anggota</div>
+              <div class="px-3 py-2.5 rounded-xl bg-emerald-50 border border-emerald-100">Pengurus &amp; Pengawas</div>
+              <div class="px-3 py-2.5 rounded-xl bg-emerald-50 border border-emerald-100">Dana Pendidikan</div>
+              <div class="px-3 py-2.5 rounded-xl bg-emerald-50 border border-emerald-100">Dana Sosial</div>
+              <div class="px-3 py-2.5 rounded-xl bg-emerald-50 border border-emerald-100">Pembangunan Daerah</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 7. FOOTER & ALAMAT SEKRETARIAT ==================== -->
+  <footer id="kontak" class="bg-emerald-950 text-emerald-100 pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <!-- Identitas -->
+        <div class="md:col-span-5">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-emerald-800 flex items-center justify-center">
+              <svg class="w-6 h-6 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-white text-base sm:text-lg leading-tight">Koperasi Produsen</h3>
+              <p class="text-xs font-semibold text-amber-300 uppercase tracking-wider">Bertuah Tani Merdeka Riau</p>
+            </div>
+          </div>
+          <p class="text-sm text-emerald-200/80 leading-relaxed max-w-md">
+            Berlandaskan Pancasila &amp; UUD 1945 dengan asas kekeluargaan untuk memajukan sektor pertanian, pangan, dan perekonomian anggota.
+          </p>
+        </div>
+
+        <!-- Alamat Sekretariat -->
+        <div class="md:col-span-4">
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Alamat Sekretariat</h4>
+          <address class="not-italic text-sm text-emerald-100/90 leading-relaxed">
+            Jalan Gajah Nomor 3, RT 13 / RW 004<br />
+            Kelurahan Bambu Kuning<br />
+            Kecamatan Tenayan Raya<br />
+            Kota Pekanbaru, Provinsi Riau
+          </address>
+        </div>
+
+        <!-- Catatan Legalitas -->
+        <div class="md:col-span-3">
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Legalitas</h4>
+          <p class="text-sm text-emerald-200/80 leading-relaxed">
+            Informasi profil disusun berdasarkan <strong>Draft Akta Pendirian</strong> oleh Notaris <strong>CITRA DINA, S.H., M.Kn.</strong>, Pekanbaru.
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-emerald-300/75">
+        <p>&copy; 2026 Koperasi Produsen Bertuah Tani Merdeka Riau. Seluruh hak cipta dilindungi.</p>
+        <p>Kota Pekanbaru &bull; Provinsi Riau</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT INTERAKTIF ==================== -->
+  <script>
+    // Toggle Menu Navigasi Mobile
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIconOpen = document.getElementById('menu-icon-open');
+    const menuIconClose = document.getElementById('menu-icon-close');
+
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        menuIconOpen.classList.toggle('hidden', !isHidden);
+        menuIconClose.classList.toggle('hidden', isHidden);
+      });
+
+      // Tutup menu mobile otomatis saat tautan diklik
+      document.querySelectorAll('.mobile-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          menuIconOpen.classList.remove('hidden');
+          menuIconClose.classList.add('hidden');
+        });
+      });
+    }
+
+    // Tab Interaktif Kegiatan Usaha (KBLI)
+    const tabButtons = document.querySelectorAll('.usaha-tab');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+
+        // Reset semua tombol tab
+        tabButtons.forEach((b) => {
+          b.setAttribute('aria-selected', 'false');
+          b.classList.remove('bg-emerald-900', 'text-white', 'shadow-sm');
+          b.classList.add('bg-slate-100', 'text-slate-700');
+        });
+
+        // Aktifkan tombol tab yang dipilih
+        btn.setAttribute('aria-selected', 'true');
+        btn.classList.remove('bg-slate-100', 'text-slate-700');
+        btn.classList.add('bg-emerald-900', 'text-white', 'shadow-sm');
+
+        // Tampilkan panel yang sesuai
+        tabPanels.forEach((panel) => {
+          panel.classList.add('hidden');
+        });
+        const activePanel = document.getElementById(`tab-${target}`);
+        if (activePanel) {
+          activePanel.classList.remove('hidden');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
