@@ -88,14 +88,14 @@
         </a>
 
         <!-- Menu Navigasi Desktop -->
-        <nav class="hidden md:flex items-center gap-1 lg:gap-2">
-          <a href="#tentang" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-emerald-800 rounded-lg hover:bg-emerald-50 transition-colors">Tentang</a>
-          <a href="#visi-misi" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-emerald-800 rounded-lg hover:bg-emerald-50 transition-colors">Visi &amp; Misi</a>
-          <a href="#struktur" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-emerald-800 rounded-lg hover:bg-emerald-50 transition-colors">Struktur</a>
-          <a href="#kegiatan" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-emerald-800 rounded-lg hover:bg-emerald-50 transition-colors">Kegiatan</a>
-          <a href="#usaha" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-emerald-800 rounded-lg hover:bg-emerald-50 transition-colors">Kegiatan Usaha</a>
-          <a href="#keanggotaan" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-emerald-800 rounded-lg hover:bg-emerald-50 transition-colors">Keanggotaan</a>
-          <a href="#kontak" class="ml-2 px-4 py-2 text-sm font-semibold text-white bg-emerald-900 hover:bg-emerald-800 rounded-xl shadow-sm transition-colors">Sekretariat</a>
+        <nav id="desktop-nav" class="hidden md:flex items-center gap-1 lg:gap-1.5">
+          <a href="#tentang" data-nav="tentang" class="nav-link px-3.5 py-2 text-sm font-medium text-slate-600 hover:text-emerald-800 rounded-xl hover:bg-emerald-50 transition-colors">Tentang</a>
+          <a href="#visi-misi" data-nav="visi-misi" class="nav-link px-3.5 py-2 text-sm font-medium text-slate-600 hover:text-emerald-800 rounded-xl hover:bg-emerald-50 transition-colors">Visi &amp; Misi</a>
+          <a href="#struktur" data-nav="struktur" class="nav-link px-3.5 py-2 text-sm font-medium text-slate-600 hover:text-emerald-800 rounded-xl hover:bg-emerald-50 transition-colors">Struktur</a>
+          <a href="#kegiatan" data-nav="kegiatan" class="nav-link px-3.5 py-2 text-sm font-medium text-slate-600 hover:text-emerald-800 rounded-xl hover:bg-emerald-50 transition-colors">Kegiatan</a>
+          <a href="#usaha" data-nav="usaha" class="nav-link px-3.5 py-2 text-sm font-medium text-slate-600 hover:text-emerald-800 rounded-xl hover:bg-emerald-50 transition-colors">Kegiatan Usaha</a>
+          <a href="#keanggotaan" data-nav="keanggotaan" class="nav-link px-3.5 py-2 text-sm font-medium text-slate-600 hover:text-emerald-800 rounded-xl hover:bg-emerald-50 transition-colors">Keanggotaan</a>
+          <a href="#kontak" data-nav="kontak" class="nav-link ml-1 px-4 py-2 text-sm font-semibold text-slate-600 hover:text-emerald-800 rounded-xl hover:bg-emerald-50 transition-colors">Sekretariat</a>
         </nav>
 
         <!-- Tombol Menu Mobile -->
@@ -114,13 +114,13 @@
 
     <!-- Dropdown Menu Mobile -->
     <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 pt-2 pb-4 space-y-1 shadow-lg">
-      <a href="#tentang" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-900">Tentang &amp; Legalitas</a>
-      <a href="#visi-misi" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-900">Visi, Misi &amp; Tujuan</a>
-      <a href="#struktur" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-900">Struktur Pengurus &amp; Pengawas</a>
-      <a href="#kegiatan" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-900">Kegiatan yang Sudah Berjalan</a>
-      <a href="#usaha" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-900">Kegiatan Usaha</a>
-      <a href="#keanggotaan" class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-900">Prinsip &amp; Keanggotaan</a>
-      <a href="#kontak" class="mobile-link block px-4 py-3 rounded-xl text-sm font-semibold text-white bg-emerald-900 text-center mt-2">Alamat Sekretariat</a>
+      <a href="#tentang" data-nav="tentang" class="mobile-link nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-900">Tentang &amp; Legalitas</a>
+      <a href="#visi-misi" data-nav="visi-misi" class="mobile-link nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-900">Visi, Misi &amp; Tujuan</a>
+      <a href="#struktur" data-nav="struktur" class="mobile-link nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-900">Struktur Pengurus &amp; Pengawas</a>
+      <a href="#kegiatan" data-nav="kegiatan" class="mobile-link nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-900">Kegiatan yang Sudah Berjalan</a>
+      <a href="#usaha" data-nav="usaha" class="mobile-link nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-900">Kegiatan Usaha</a>
+      <a href="#keanggotaan" data-nav="keanggotaan" class="mobile-link nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-900">Prinsip &amp; Keanggotaan</a>
+      <a href="#kontak" data-nav="kontak" class="mobile-link nav-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-900 text-center mt-2">Alamat Sekretariat</a>
     </div>
   </header>
 
@@ -190,7 +190,7 @@
     </section>
 
     <!-- ==================== 2. TENTANG KAMI (PROFIL & LEGALITAS) ==================== -->
-    <section id="tentang" class="py-16 md:py-24 bg-slate-50">
+    <section id="tentang" class="scroll-mt-24 py-16 md:py-24 bg-slate-50">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <!-- Narasi Profil -->
@@ -270,7 +270,7 @@
     </section>
 
     <!-- ==================== 3. VISI, MISI & TUJUAN ==================== -->
-    <section id="visi-misi" class="py-16 md:py-24 bg-white border-y border-slate-200/70">
+    <section id="visi-misi" class="scroll-mt-24 py-16 md:py-24 bg-white border-y border-slate-200/70">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-12 md:mb-16">
           <span class="text-emerald-700 font-bold text-xs uppercase tracking-widest">Arah &amp; Komitmen</span>
@@ -327,8 +327,8 @@
                 <span class="text-sm sm:text-base font-medium text-slate-800 pt-1">Membangun kemitraan yang strategis</span>
               </li>
               <li class="flex items-start gap-3.5 bg-white p-4 rounded-2xl border border-slate-200/70 sm:col-span-2">
-                <span class="w-8 h-8 rounded-lg bg-amber-400 text-emerald-950 font-bold text-sm flex items-center justify-center shrink-0">7</span>
-                <span class="text-sm sm:text-base font-semibold text-emerald-950 pt-1">Melestarikan Budaya Melayu</span>
+                <span class="w-8 h-8 rounded-lg bg-emerald-900 text-amber-300 font-bold text-sm flex items-center justify-center shrink-0">7</span>
+                <span class="text-sm sm:text-base font-medium text-slate-800 pt-1">Melestarikan Budaya Melayu</span>
               </li>
             </ol>
           </div>
@@ -337,7 +337,7 @@
     </section>
 
     <!-- ==================== 4. STRUKTUR PENGURUS & PENGAWAS ==================== -->
-    <section id="struktur" class="py-16 md:py-24 bg-slate-50">
+    <section id="struktur" class="scroll-mt-24 py-16 md:py-24 bg-slate-50">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-12 md:mb-16">
           <span class="text-emerald-700 font-bold text-xs uppercase tracking-widest">Organisasi</span>
@@ -472,7 +472,7 @@
     </section>
 
     <!-- ==================== 4B. KEGIATAN YANG SUDAH BERJALAN ==================== -->
-    <section id="kegiatan" class="py-16 md:py-24 bg-white border-t border-slate-200/70">
+    <section id="kegiatan" class="scroll-mt-24 py-16 md:py-24 bg-white border-t border-slate-200/70">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-12">
           <span class="text-emerald-700 font-bold text-xs uppercase tracking-widest">Dokumentasi</span>
@@ -534,7 +534,7 @@
     </section>
 
     <!-- ==================== 5. KEGIATAN USAHA ==================== -->
-    <section id="usaha" class="py-16 md:py-24 bg-white border-y border-slate-200/70">
+    <section id="usaha" class="scroll-mt-24 py-16 md:py-24 bg-white border-y border-slate-200/70">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-12">
           <span class="text-emerald-700 font-bold text-xs uppercase tracking-widest">Bidang Usaha</span>
@@ -628,7 +628,7 @@
     </section>
 
     <!-- ==================== 6. PRINSIP, KEANGGOTAAN & PERMODALAN ==================== -->
-    <section id="keanggotaan" class="py-16 md:py-24 bg-slate-50">
+    <section id="keanggotaan" class="scroll-mt-24 py-16 md:py-24 bg-slate-50">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-12">
           <span class="text-emerald-700 font-bold text-xs uppercase tracking-widest">Keanggotaan &amp; Permodalan</span>
@@ -713,7 +713,7 @@
   </main>
 
   <!-- ==================== 7. FOOTER & ALAMAT SEKRETARIAT ==================== -->
-  <footer id="kontak" class="bg-emerald-950 text-emerald-100 pt-16 pb-10">
+  <footer id="kontak" class="scroll-mt-24 bg-emerald-950 text-emerald-100 pt-16 pb-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
         <!-- Identitas -->
@@ -799,6 +799,66 @@
         });
       });
     }
+
+    // Highlight blok aktif pada menu navigasi (klik & scroll spy)
+    const navLinks = document.querySelectorAll('.nav-link[data-nav]');
+    const sections = ['tentang', 'visi-misi', 'struktur', 'kegiatan', 'usaha', 'keanggotaan', 'kontak']
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    const activeClasses = ['bg-emerald-900', 'text-white', 'shadow-sm'];
+    const inactiveClasses = ['text-slate-600', 'hover:text-emerald-800', 'hover:bg-emerald-50'];
+
+    function setActiveNav(targetId) {
+      navLinks.forEach((link) => {
+        const isActive = link.getAttribute('data-nav') === targetId;
+        link.classList.remove(...activeClasses, ...inactiveClasses, 'text-slate-700', 'hover:text-emerald-900');
+        if (isActive) {
+          link.classList.add(...activeClasses);
+        } else {
+          link.classList.add(...inactiveClasses);
+        }
+      });
+    }
+
+    navLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        setActiveNav(link.getAttribute('data-nav'));
+      });
+    });
+
+    function updateNavOnScroll() {
+      const scrollPos = window.scrollY + 140;
+      const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 60;
+
+      if (nearBottom) {
+        setActiveNav('kontak');
+        return;
+      }
+
+      let currentId = '';
+      for (const section of sections) {
+        if (section.offsetTop <= scrollPos) {
+          currentId = section.id;
+        }
+      }
+
+      if (currentId) {
+        setActiveNav(currentId);
+      } else {
+        navLinks.forEach((link) => {
+          link.classList.remove(...activeClasses);
+          link.classList.add(...inactiveClasses);
+        });
+      }
+    }
+
+    window.addEventListener('scroll', updateNavOnScroll, { passive: true });
+    window.addEventListener('hashchange', () => {
+      const hashId = window.location.hash.replace('#', '');
+      if (hashId) setActiveNav(hashId);
+    });
+    updateNavOnScroll();
   </script>
 </body>
 </html>
